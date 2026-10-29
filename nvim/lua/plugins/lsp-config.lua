@@ -1,4 +1,5 @@
-local servers = { "lua_ls", "pylsp", "clangd","asm"}
+local servers = { "lua_ls", "pylsp", "clangd"} -- "asm"
+ 
 
 return {
 	{
