@@ -1,0 +1,15 @@
+#!/bin/sh
+# Left click launches Discord (needs statuscmd patch)
+[ "$BLOCK_BUTTON" = 1 ] && (discord >/dev/null 2>&1 &)
+
+# Print nothing if Discord is not running
+pgrep -xi 'discord|vesktop' >/dev/null || exit 0
+
+# Read the window title to detect unread messages or mentions
+title=$(xdotool search --class 'discord|vesktop' getwindowname %@ 2>/dev/null | head -n1)
+
+case "$title" in
+    \(*\)*) echo "$title" | sed -E 's/^\(([0-9]+)\).*/\1 new/' ;;  # "(3) ..." -> "3 new"
+    "•"*)   echo "unread" ;;                                       # dot means unread messages
+    *)      echo "online" ;;
+esac
